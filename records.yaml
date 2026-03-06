@@ -34,6 +34,9 @@ ohmybuck.com:
     type: CNAME
     value: olmesm.github.io
     proxied: true
+  - name: ops.ohmybuck.com
+    type: A
+    value: 100.97.146.79
 
 branchna.me:
   - name: branchna.me

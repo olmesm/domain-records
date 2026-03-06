@@ -9,12 +9,12 @@ variable "cloudflare_api_token" {
 }
 
 # disable bucket backup -- yolo
-# terraform {
-#   backend "gcs" {
-#     bucket = "domain-records"
-#     prefix = "terraform/cloudflare_state"
-#   }
-# }
+terraform {
+  backend "gcs" {
+    bucket = "domain-records"
+    prefix = "terraform/cloudflare_state"
+  }
+}
 
 terraform {
   required_providers {
