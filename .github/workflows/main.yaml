@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC: plan only, fails if live DNS has drifted
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC: plan only, fails on drift or unmanaged records
   workflow_dispatch:
 
 permissions:
@@ -32,10 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: opentofu/setup-opentofu@v2
-        with:
-          tofu_version: 1.13.11
-          tofu_wrapper: false
+      # Installs the OpenTofu version pinned in mise.toml
+      - uses: jdx/mise-action@v5
 
       - name: Format
         run: tofu fmt -check -diff
@@ -81,3 +79,8 @@ jobs:
       - name: Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.plan.outputs.exitcode == '2'
         run: tofu apply -no-color tfplan
+
+      # records.yaml is the only source of truth: a record made by hand in the
+      # dashboard, or by another tool, fails the run until it is adopted or deleted.
+      - name: Fail on unmanaged records
+        run: ./scripts/check-unmanaged.sh
