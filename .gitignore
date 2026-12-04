@@ -1,13 +1,15 @@
-/tmp
-/.DS_Store
-.terraform
-id_rsa
-tmp
+.DS_Store
 .idea
-.terragrunt-cache
-.terraform.lock.hcl
-terraform.tfstate
-terraform.tfstate*
+.terraform
+tmp
 
+# State and anything that can carry secrets
+*.tfstate
+*.tfstate.*
+*.tfvars
 .env*
+
+# Local-only helpers used for the one-off import
+imports.tf
+*_override.tf
 !.env.example

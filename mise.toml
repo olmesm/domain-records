@@ -1,0 +1,14 @@
+[tools]
+opentofu = "1.13.11"
+
+[env]
+# Local credentials; see .env.example. Ignored when the file is absent (CI uses secrets).
+_.file = ".env"
+
+[tasks.plan]
+description = "Show what would change in Cloudflare"
+run = ["tofu init -input=false", "tofu plan"]
+
+[tasks.unmanaged]
+description = "List live DNS records that records.yaml does not manage"
+run = ["tofu init -input=false", "./scripts/check-unmanaged.sh"]
