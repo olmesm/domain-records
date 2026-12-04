@@ -1,101 +1,83 @@
-name: Run Action
+name: DNS records
 
 on:
   pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC: plan only, fails if live DNS has drifted
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# One run at a time, so two runs never race for the state lock.
+concurrency:
+  group: tofu-state
+  cancel-in-progress: false
 
 jobs:
   tofu:
     runs-on: ubuntu-latest
+    # Pull requests from forks get no secrets, so there is nothing to plan with.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     env:
-      TF_VAR_cloudflare_email: ${{ secrets.TF_VAR_cloudflare_email }}
-      TF_VAR_cloudflare_api_token: ${{ secrets.TF_VAR_cloudflare_api_token }}
-      BASE64_GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.BASE64_GOOGLE_APPLICATION_CREDENTIALS }}
-      GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS }}
+      TF_VAR_cloudflare_api_token: ${{ secrets.TF_VAR_CLOUDFLARE_API_TOKEN }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_ENDPOINT_URL_S3: ${{ secrets.R2_ENDPOINT }}
+      TF_IN_AUTOMATION: "true"
+      TF_INPUT: "0"
     steps:
-      - uses: actions/checkout@v2
-      - uses: opentofu/setup-opentofu@v1
-        with:
-          tofu_version: 1.6.2
-      - name: Setup credentials
-        run: sh ./scripts/decode-service-account-from-env.sh
-      - name: Tofu fmt
-        id: fmt
-        run: tofu fmt -check
-        continue-on-error: true
-      - name: Tofu Init
-        id: init
-        run: tofu init
+      - uses: actions/checkout@v7
 
-      - name: Tofu Validate
-        id: validate
+      - uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_version: 1.13.11
+          tofu_wrapper: false
+
+      - name: Format
+        run: tofu fmt -check -diff
+
+      - name: Init
+        run: tofu init -no-color
+
+      - name: Validate
         run: tofu validate -no-color
 
-      - name: Tofu Plan
+      - name: Plan
         id: plan
-        run: tofu plan -no-color
+        run: |
+          set +e
+          tofu plan -no-color -detailed-exitcode -out=tfplan
+          code=$?
+          set -e
+          echo "exitcode=$code" >> "$GITHUB_OUTPUT"
+          # 0 = no changes, 2 = changes to make, anything else = the plan failed
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
 
-      - uses: actions/github-script@v7
+      - name: Comment plan on the pull request
         if: github.event_name == 'pull_request'
         env:
-          PLAN: "tofu\n${{ steps.plan.outputs.stdout }}"
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            // 1. Retrieve existing bot comments for the PR
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            })
-            const botComment = comments.find(comment => {
-              return comment.user.type === 'Bot' && comment.body.includes('Tofu Format and Style')
-            })
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "#### Tofu plan"
+            echo
+            echo '```'
+            tofu show -no-color tfplan
+            echo '```'
+          } > comment.md
+          gh pr comment "$PR" --edit-last --create-if-none --body-file comment.md
 
-            // 2. Prepare format of the comment
-            const output = `#### Tofu Format and Style 🖌\`${{ steps.fmt.outcome }}\`
-            #### Tofu Initialization ⚙️\`${{ steps.init.outcome }}\`
-            #### Tofu Validation 🤖\`${{ steps.validate.outcome }}\`
-            <details><summary>Validation Output</summary>
+      - name: Fail on drift
+        if: github.event_name == 'schedule' && steps.plan.outputs.exitcode == '2'
+        run: |
+          echo "::error::Live DNS no longer matches records.yaml. See the plan above."
+          exit 1
 
-            \`\`\`\n
-            ${{ steps.validate.outputs.stdout }}
-            \`\`\`
-
-            </details>
-
-            #### Tofu Plan 📖\`${{ steps.plan.outcome }}\`
-
-            <details><summary>Show Plan</summary>
-
-            \`\`\`\n
-            ${process.env.PLAN}
-            \`\`\`
-
-            </details>
-
-            *Pusher: @${{ github.actor }}, Action: \`${{ github.event_name }}\`, Working Directory: \`${{ env.tf_actions_working_dir }}\`, Workflow: \`${{ github.workflow }}\`*`;
-
-            // 3. If we have a comment, update it, otherwise create a new one
-            if (botComment) {
-              github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: botComment.id,
-                body: output
-              })
-            } else {
-              github.rest.issues.createComment({
-                issue_number: context.issue.number,
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                body: output
-              })
-            }
-      - name: Tofu Apply
-        if: github.ref == 'refs/heads/main'
-        run: tofu apply -auto-approve
+      - name: Apply
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.plan.outputs.exitcode == '2'
+        run: tofu apply -no-color tfplan

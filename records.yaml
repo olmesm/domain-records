@@ -1,105 +1,240 @@
 ohmybuck.com:
-  - name: ohmybuck.com
+  - name: "@"
     type: CNAME
-    value: olmesm.github.io
+    value: "olmesm.github.io"
     proxied: true
-  - name: readme
+  - name: "dmarc-analyzer"
     type: CNAME
-    value: na-west1.surge.sh
-  - name: template-mate
-    type: CNAME
-    value: na-west1.surge.sh
+    value: "na-west1.surge.sh"
     proxied: true
-  - name: dmarc-analyzer
+  - name: "hybrids"
     type: CNAME
-    value: na-west1.surge.sh
+    value: "olmesm.github.io"
     proxied: true
-  - name: wifi-qr
+  - name: "mui-form"
     type: CNAME
-    value: na-west1.surge.sh
+    value: "olmesm.github.io"
     proxied: true
-  - name: www
-    type: CNAME
-    value: ohmybuck.com
-    proxied: true
-  - name: portal
-    type: CNAME
-    value: na-west1.surge.sh
-    proxied: true
-  - name: hybrids.ohmybuck.com
-    type: CNAME
-    value: olmesm.github.io
-    proxied: true
-  - name: mui-form.ohmybuck.com
-    type: CNAME
-    value: olmesm.github.io
-    proxied: true
-  - name: ops.ohmybuck.com
+  - name: "*.ops"
     type: A
-    value: 100.97.146.79
+    value: "100.97.146.79"
+  - name: "portal"
+    type: CNAME
+    value: "na-west1.surge.sh"
+    proxied: true
+  - name: "readme"
+    type: CNAME
+    value: "na-west1.surge.sh"
+  - name: "template-mate"
+    type: CNAME
+    value: "na-west1.surge.sh"
+    proxied: true
+  - name: "wifi-qr"
+    type: CNAME
+    value: "na-west1.surge.sh"
+    proxied: true
+  - name: "www"
+    type: CNAME
+    value: "ohmybuck.com"
+    proxied: true
 
 branchna.me:
-  - name: branchna.me
+  - name: "@"
     type: CNAME
-    value: olmesm.github.io
-
-# indias-art.co.uk:
-#   - name: indias-art.co.uk
-#     type: CNAME
-#     value: olmesm.gitlab.io
-#   - name: _gitlab-pages-verification-code.indias-art.co.uk
-#     type: TXT
-#     value: "gitlab-pages-verification-code=804fd3b9bc29ad7fdebe449f5a429e44"
+    value: "olmesm.github.io"
 
 mental-health.support:
-  - name: www
-    type: CNAME
-    value: sites.soloist.ai
   - name: "@"
     type: A
     value: "34.128.166.114"
   - name: "@"
     type: TXT
+    value: "\"c07e9f12-a7fc-4985-a893-b4ebb630373b\""
+  - name: "@"
+    type: TXT
     value: "c07e9f12-a7fc-4985-a893-b4ebb630373b"
-
-# blurb.works:
-#   - name: "@"
-#     type: CNAME
-#     value: blurbworks.fly.dev
-#   - name: send
-#     type: MX
-#     value: feedback-smtp.us-east-1.amazonses.com
-#     priority: 10
-#   - name: send
-#     type: TXT
-#     value: v=spf1 include:amazonses.com ~all
-#   - name: resend._domainkey
-#     type: TXT
-#     value: p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC5rYeIpkQGChAvygDkuoyXRr3pM7hVHq40NGomCBBeiqYPCKM/cXMzndBoqVT1IUL2lssXUrXKOVUSoiFB96Q0G50fTd8iZZkSUBOUao7fZcu0RJLoD36M6DnoC/VaqLdmI1rpIHvyBgx6GWJFiIYLVfhnum9Li7jFMrYh0kTMRQIDAQAB
-#   - name: _dmarc
-#     type: TXT
-#     value: v=DMARC1; p=none;
-#   - name: "@"
-#     type: TXT
-#     value: google-site-verification=FK2Dq5AFnDph1RAALHBMmIBz-DNSoP-AIELbiD2tpQg
+  - name: "www"
+    type: CNAME
+    value: "sites.soloist.ai"
 
 didath.ing:
   - name: "@"
-    type: A
-    value: 76.76.21.21
-  - name: send
-    type: MX
-    value: feedback-smtp.us-east-1.amazonses.com
-    priority: 10
-  - name: send
     type: TXT
-    value: "v=spf1 include:amazonses.com ~all"
-  - name: resend._domainkey
-    type: TXT
-    value: "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDBxydYa5mS2WfVzNQ0QSHu8KyzhlYU9whO7dt+LuccBp9LXRuzX95WyZZDrl8K5JJ1Q24IT8nPmlnCLPiGJCtX3jN2SU+YixoEvfKPFbLvy1yKEzDBZQ9YSHX4LNEe0W9UBkdkvGqeR7n0WwP8qOO1crHcKQL9Fla35KBLovNpRwIDAQAB"
-  - name: _dmarc
+    value: "\"v=spf1 include:_spf.mx.cloudflare.net ~all\""
+  - name: "_dmarc"
     type: TXT
     value: "v=DMARC1; p=none;"
-  # - name: "@"
-  #   type: TXT
-  #   value: google-site-verification=FK2Dq5AFnDph1RAALHBMmIBz-DNSoP-AIELbiD2tpQg
+  - name: "resend._domainkey"
+    type: TXT
+    value: "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDBxydYa5mS2WfVzNQ0QSHu8KyzhlYU9whO7dt+LuccBp9LXRuzX95WyZZDrl8K5JJ1Q24IT8nPmlnCLPiGJCtX3jN2SU+YixoEvfKPFbLvy1yKEzDBZQ9YSHX4LNEe0W9UBkdkvGqeR7n0WwP8qOO1crHcKQL9Fla35KBLovNpRwIDAQAB"
+  - name: "send"
+    type: MX
+    value: "feedback-smtp.us-east-1.amazonses.com"
+    priority: 10
+  - name: "send"
+    type: TXT
+    value: "v=spf1 include:amazonses.com ~all"
+  - name: "*.sites"
+    type: AAAA
+    value: "100::"
+    proxied: true
+    comment: "Didathing sites; served by the didathing-runtime Worker route"
+
+indias-art.co.uk:
+  - name: "@"
+    type: CNAME
+    value: "olmesm.gitlab.io"
+  - name: "_gitlab-pages-verification-code"
+    type: TXT
+    value: "gitlab-pages-verification-code=804fd3b9bc29ad7fdebe449f5a429e44"
+
+tater.cloud:
+  - name: "@"
+    type: TXT
+    value: "\"v=spf1 include:_spf.mx.cloudflare.net ~all\""
+  - name: "_dmarc"
+    type: TXT
+    value: "\"v=DMARC1; p=reject;\""
+
+zenn.ing:
+  - name: "@"
+    type: CNAME
+    value: "d1j3ymzdqro1ya.cloudfront.net"
+    ttl: 300
+  - name: "_252d845bb840f14d29f25376d0e759a3"
+    type: CNAME
+    value: "_d039c4371be1788c621d6dd018a46361.wzccmgtwzk.acm-validations.aws"
+    ttl: 300
+    comment: "AWS ACM certificate validation; managed by Terraform"
+  - name: "_7e106dfe7bda6f8e80df5ff9f5e805a6"
+    type: CNAME
+    value: "_00befe79adde36b3718f9c182f0eb149.wzccmgtwzk.acm-validations.aws"
+    ttl: 300
+    comment: "AWS ACM certificate validation; managed by Terraform"
+  - name: "_dmarc"
+    type: TXT
+    value: "\"v=DMARC1; p=reject;\""
+  - name: "_domainconnect"
+    type: CNAME
+    value: "_domainconnect.gd.domaincontrol.com"
+    proxied: true
+  - name: "fixpzktlqqqao3gbbjz6epydyehgcaui._domainkey"
+    type: CNAME
+    value: "fixpzktlqqqao3gbbjz6epydyehgcaui.dkim.amazonses.com"
+    ttl: 3600
+  - name: "h4ytmptzyl3sgnauljlnwpscdj7h6dot._domainkey"
+    type: CNAME
+    value: "h4ytmptzyl3sgnauljlnwpscdj7h6dot.dkim.amazonses.com"
+    ttl: 3600
+  - name: "ygokc3iwo33auq37prvrfcooqniwzjcy._domainkey"
+    type: CNAME
+    value: "ygokc3iwo33auq37prvrfcooqniwzjcy.dkim.amazonses.com"
+    ttl: 3600
+  - name: "api"
+    type: CNAME
+    value: "d32awdmh142c36.cloudfront.net"
+    ttl: 300
+  - name: "app"
+    type: CNAME
+    value: "d2w4ikuj2k51ju.cloudfront.net"
+    ttl: 300
+  - name: "cluster"
+    type: A
+    value: "37.27.40.196"
+    ttl: 300
+  - name: "docs"
+    type: CNAME
+    value: "d3ec64gh6ooym6.cloudfront.net"
+    ttl: 300
+  - name: "mail"
+    type: MX
+    value: "feedback-smtp.eu-north-1.amazonses.com"
+    ttl: 3600
+    priority: 10
+  - name: "mail"
+    type: TXT
+    value: "v=spf1 include:amazonses.com -all"
+    ttl: 3600
+  - name: "_2c65a000231017d424c557e36dafe19e.sites"
+    type: CNAME
+    value: "_66707477c1d0908f63a4bfa337b1eeb5.wzccmgtwzk.acm-validations.aws"
+    ttl: 300
+    comment: "AWS ACM certificate validation; managed by Terraform"
+  - name: "_cf508659877c3c79d688c3d3510f9bd0.sites"
+    type: CNAME
+    value: "_b5637383f639210dde4abad67b168324.wzccmgtwzk.acm-validations.aws"
+    ttl: 300
+    comment: "AWS ACM certificate validation; managed by Terraform"
+  - name: "www"
+    type: CNAME
+    value: "d1j3ymzdqro1ya.cloudfront.net"
+    ttl: 300
+
+zenning.co:
+  - name: "@"
+    type: A
+    value: "15.197.148.33"
+    proxied: true
+  - name: "@"
+    type: A
+    value: "3.33.130.190"
+    proxied: true
+  - name: "_dmarc"
+    type: TXT
+    value: "\"v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;\""
+  - name: "_domainconnect"
+    type: CNAME
+    value: "_domainconnect.gd.domaincontrol.com"
+    proxied: true
+  - name: "www"
+    type: CNAME
+    value: "zenning.co"
+    proxied: true
+
+zenn.land:
+  - name: "@"
+    type: CAA
+    value: "0 issue \"amazon.com\""
+    ttl: 3600
+  - name: "@"
+    type: CAA
+    value: "0 issuewild \"amazon.com\""
+    ttl: 3600
+  - name: "@"
+    type: CNAME
+    value: "d1317gfcqun65t.cloudfront.net"
+    ttl: 300
+  - name: "@"
+    type: MX
+    value: "."
+    ttl: 3600
+    priority: 0
+  - name: "@"
+    type: TXT
+    value: "v=spf1 -all"
+    ttl: 3600
+  - name: "*"
+    type: CNAME
+    value: "d1317gfcqun65t.cloudfront.net"
+    ttl: 300
+  - name: "_6ae8a91c2a3da814992d2152c35f6622"
+    type: CNAME
+    value: "_4eae04db0757170a88efda0183d093df.wzccmgtwzk.acm-validations.aws"
+    ttl: 300
+  - name: "_dmarc"
+    type: TXT
+    value: "v=DMARC1; p=reject; sp=reject;"
+    ttl: 3600
+  - name: "staging"
+    type: A
+    value: "100.109.239.11"
+    ttl: 300
+  - name: "staging"
+    type: CAA
+    value: "0 issue \"letsencrypt.org\""
+    ttl: 300
+  - name: "*.staging"
+    type: A
+    value: "100.109.239.11"
+    ttl: 300
+
