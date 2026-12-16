@@ -97,10 +97,6 @@ tater.cloud:
     value: "\"v=DMARC1; p=reject;\""
 
 zenn.ing:
-  - name: "@"
-    type: CNAME
-    value: "d1j3ymzdqro1ya.cloudfront.net"
-    ttl: 300
   - name: "_252d845bb840f14d29f25376d0e759a3"
     type: CNAME
     value: "_d039c4371be1788c621d6dd018a46361.wzccmgtwzk.acm-validations.aws"
@@ -142,10 +138,6 @@ zenn.ing:
     type: A
     value: "37.27.40.196"
     ttl: 300
-  - name: "docs"
-    type: CNAME
-    value: "d3ec64gh6ooym6.cloudfront.net"
-    ttl: 300
   - name: "mail"
     type: MX
     value: "feedback-smtp.eu-north-1.amazonses.com"
@@ -165,10 +157,6 @@ zenn.ing:
     value: "_b5637383f639210dde4abad67b168324.wzccmgtwzk.acm-validations.aws"
     ttl: 300
     comment: "AWS ACM certificate validation; managed by Terraform"
-  - name: "www"
-    type: CNAME
-    value: "d1j3ymzdqro1ya.cloudfront.net"
-    ttl: 300
 
 zenning.co:
   - name: "@"
