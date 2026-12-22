@@ -43,19 +43,9 @@ branchna.me:
     type: CNAME
     value: "olmesm.github.io"
 
-mental-health.support:
-  - name: "@"
-    type: A
-    value: "34.128.166.114"
-  - name: "@"
-    type: TXT
-    value: "\"c07e9f12-a7fc-4985-a893-b4ebb630373b\""
-  - name: "@"
-    type: TXT
-    value: "c07e9f12-a7fc-4985-a893-b4ebb630373b"
-  - name: "www"
-    type: CNAME
-    value: "sites.soloist.ai"
+# Served by a Worker custom domain on the apex and www (repo: mental-health-support).
+# Cloudflare owns those records, so none are listed here.
+mental-health.support: []
 
 didath.ing:
   - name: "@"
