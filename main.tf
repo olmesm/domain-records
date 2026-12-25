@@ -88,3 +88,9 @@ resource "cloudflare_dns_record" "this" {
   priority = try(each.value.priority, null)
   comment  = try(each.value.comment, null)
 }
+
+# Adopts the record Cloudflare Email Sending created. Remove this block once it has been applied.
+import {
+  to = cloudflare_dns_record.this["TXT _dmarc.mail.mental-health.support"]
+  id = "bc552c5700e8540994d638aff61555b1/8c1240f2ed60bf7354b70e07ab042e81"
+}
